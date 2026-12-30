@@ -39,11 +39,11 @@ export const updateProfileValidator = z.object({
 export const updatePasswordValidator = z.object({
   oldPassword: z
     .string()
-    .min(2, "Name should be atleast 2 characters long")
-    .max(50, "Nmae should not exceed 50 characters"),
+    .min(2, "Old password should be atleast 2 characters long")
+    .max(50, "Old password should not exceed 50 characters"),
 
   newPassword: z
     .string()
-    .min(2, "Name should be atleast 2 characters long")
-    .max(50, "Nmae should not exceed 50 characters")
+    .min(8, "New password should be atleast 8 characters long")
+    .max(20, "New password should not exceed 20 characters")
 })

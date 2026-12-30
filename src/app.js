@@ -70,7 +70,7 @@ app.use("/api/v1/auth", userRouter);
 app.use("/api/v1/organisation", orgRouter);
 app.use("/api/v1/membership", membershipRouter);
 app.use("/api/v1/invitations", invitationRouter);
-app.use("/api/v1/projects", projectRouter);
+app.use("/api/v1/", projectRouter);
 app.use("/api/v1/", cardRouter);
 
 // error handling middleware

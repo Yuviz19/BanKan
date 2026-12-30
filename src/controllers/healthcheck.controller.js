@@ -8,7 +8,7 @@ const healthCheck = asyncHandler(async (req, res) => {
   return res
     .status(databaseConnected ? 200 : 503)
     .json(new ApiResponse(
-      databaseConnected ? 200 : 500,
+      databaseConnected ? 200 : 503,
       {
         server: "up",
         database: databaseConnected ? "connected" : "disconnected",

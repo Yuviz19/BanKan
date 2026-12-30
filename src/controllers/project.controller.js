@@ -29,7 +29,7 @@ const createProject = asyncHandler(async (req, res) => {
   }
 
   const project = await Project.create({
-    oragnizationId: new mongoose.Types.ObjectId(organizationId),
+    organization: new mongoose.Types.ObjectId(organizationId),
     name,
     description,
     createdBy: req.user._id
@@ -146,13 +146,13 @@ const deleteProject = asyncHandler(async (req, res) => {
   const { projectId } = req.params;
 
   const project = await Project.findByIdAndDelete(projectId);
-  const cards = await Card.deleteMany({
-    projectId
-  });
-
-  if (!project || !cards) {
+  if (!project) {
     throw new ApiError(400, "Unable to delete the project");
   }
+
+  await Card.deleteMany({
+    projectId
+  });
 
   return res
     .status(200)
@@ -191,7 +191,7 @@ const createColumn = asyncHandler(async (req, res) => {
   }
 
   const lastCol = project.columns[project.columns.length - 1];
-  const newCol = lastCol.position + 1000;
+  const newCol = lastCol ? lastCol.position + 1000 : 1000;
 
   project.columns.push({
     name: colName,
@@ -268,8 +268,13 @@ const deleteColumn = asyncHandler(async (req, res) => {
     throw new ApiError(400, "You're not the part of the organization");
   }
 
+  const column = project.columns.id(columnId);
+  if (!column) {
+    throw new ApiError(404, "Column not found");
+  }
+
   project.columns = project.columns.filter((col) => {
-    col._id.toString() !== columnId;
+    return col._id.toString() !== columnId;
   });
 
   await project.save();

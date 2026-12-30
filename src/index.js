@@ -1,11 +1,7 @@
-import dotenv from "dotenv";
+import "dotenv/config";
 import app from "./app.js"
 import connect from "./db/connect.js";
 import logger from "./utils/logger.js";
-
-dotenv.config({
-  path: "./.env",
-});
 
 const port = process.env.PORT || 3000;
 

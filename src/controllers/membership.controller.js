@@ -76,7 +76,7 @@ const updateMemberRole = asyncHandler(async (req, res) => {
     }
   );
 
-  if (!updatedUser) {
+  if (!updatedMembership) {
     throw new ApiError(401, "Unable to update the user");
   }
 

@@ -15,16 +15,16 @@ const createOrganization = asyncHandler(async (req, res) => {
 
     const [org] = await Organization.create(
       [{
-        title,
+        name: title,
         description,
         ownerId: user._id
       }],
       { session }
     );
 
-    const [memebership] = await Membership.create(
+    const [membership] = await Membership.create(
       [{
-        organisationId: org._id,
+        organizationId: org._id,
         userId: user._id,
         role: "OWNER"
       }],
@@ -89,12 +89,12 @@ const getUserOrganization = asyncHandler(async (req, res) => {
 });
 
 const getOrganization = asyncHandler(async (req, res) => {
-  const organizationId = req.params;
+  const { organizationId } = req.params;
   const user = req.user;
 
   const membership = await Membership.findOne({
     userId: user._id,
-    organisationId: orgId
+    organizationId
   });
 
   if (!membership) {
@@ -118,7 +118,7 @@ const getOrganization = asyncHandler(async (req, res) => {
 
 const updateOrganization = asyncHandler(async (req, res) => {
   const user = req.user;
-  const organizationId = req.params;
+  const { organizationId } = req.params;
   const { title, description } = req.body;
 
   const membership = await Membership.findOne({
@@ -133,7 +133,7 @@ const updateOrganization = asyncHandler(async (req, res) => {
   let updatedData = {};
 
   if (title) {
-    updatedData.title = title;
+    updatedData.name = title;
   }
   if (description) {
     updatedData.description = description;
@@ -164,10 +164,10 @@ const updateOrganization = asyncHandler(async (req, res) => {
 
 const deleteOrganization = asyncHandler(async (req, res) => {
   const user = req.user;
-  const organisationIdId = req.params;
+  const { organizationId } = req.params;
 
   const membership = await Membership.findOne({
-    ownerId: user._id,
+    userId: user._id,
     organizationId
   });
 
@@ -175,7 +175,7 @@ const deleteOrganization = asyncHandler(async (req, res) => {
     throw new ApiError(400, "You're not a part of the Organization");
   }
 
-  const deletedOrg = await Organization.findByIdAndDelete(orgId);
+  const deletedOrg = await Organization.findByIdAndDelete(organizationId);
   if (!deletedOrg) {
     throw new ApiError(400, "Unable to delete the organization");
   }

@@ -29,7 +29,7 @@ router.route("/projects/cards/:cardId")
   .patch(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(updateCardValidator), updateCard)
   .delete(verifyJWT, validatePermission(["ADMIN", "OWNER"]), deleteCard);
 
-router.route("/project/cards/:cardId/move")
+router.route("/projects/cards/:cardId/move")
   .patch(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(moveCardValidator), moveCard);
 
 export default router;

@@ -1,5 +1,5 @@
 export const UserRoleEnum = {
-  OWNER: "onwner",
+  OWNER: "owner",
   ADMIN: "admin",
   MEMBER: "member"
 }

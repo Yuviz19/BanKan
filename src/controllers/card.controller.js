@@ -189,9 +189,9 @@ const updateCard = asyncHandler(async (req, res) => {
   }
 
   let updatedData = {};
-  if (assignedToEmail?.trim().toLowerCase() !== undefined) {
+  if (assignedToEmail !== undefined) {
     const user = await User.findOne({
-      email: assignedToEmail
+      email: assignedToEmail.trim().toLowerCase()
     });
 
     if (!user) {

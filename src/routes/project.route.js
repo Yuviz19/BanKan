@@ -23,17 +23,17 @@ const router = Router();
 
 router.route("/organizations/:organizationId/projects")
   .post(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(createProjectValidator), createProject)
-  .get(verifyJWT, listOrgProject);
+  .get(verifyJWT, validatePermission(["ADMIN", "OWNER", "MEMBER"]), listOrgProject);
 
-router.route("/:projectId")
+router.route("/projects/:projectId")
   .get(verifyJWT, getProject)
   .patch(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(updateProjectValidator), updateProject)
   .delete(verifyJWT, validatePermission(["ADMIN", "OWNER"]), deleteProject)
 
-router.route("/:projectId/columns")
+router.route("/projects/:projectId/columns")
   .post(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(createColumnValidator), createColumn)
 
-router.route("/:projectId/columns/:columnId")
+router.route("/projects/:projectId/columns/:columnId")
   .patch(verifyJWT, validatePermission(["ADMIN", "OWNER"]), validate(updateColumnValidator), updateColumn)
   .delete(verifyJWT, validatePermission(["ADMIN", "OWNER"]), deleteColumn)
 

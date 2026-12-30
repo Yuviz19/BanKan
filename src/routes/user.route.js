@@ -21,6 +21,6 @@ router.route("/logout").patch(verifyJWT, logoutUser);
 router.route("/renew-access-token").patch(renewAccessToken);
 router.route("/me").get(verifyJWT, getCurrentUser);
 router.route("/update-profile").patch(upload.single("avatar"), verifyJWT, validate(updateProfileValidator), updateProfile);
-router.route("update-passoword").patch(verifyJWT, validate(updatePasswordValidator), changePassword);
+router.route("/update-password").patch(verifyJWT, validate(updatePasswordValidator), changePassword);
 
 export default router;

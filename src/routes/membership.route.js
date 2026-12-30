@@ -16,3 +16,5 @@ router.route("/organizations/:organizationId/members").get(verifyJWT, validatePe
 router.route("/organizations/:organizationId/members/:userId")
   .patch(verifyJWT, validate(updateRoleValidator), validatePermission(["OWNER"]), updateMemberRole)
   .delete(verifyJWT, validatePermission(["OWNER", "ADMIN"]), removeMember);
+
+export default router;

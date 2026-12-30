@@ -23,7 +23,7 @@ router.route("/accept/:invitationId")
   .patch(verifyJWT, acceptInvitation);
 router.route("/reject/:invitationId")
   .patch(verifyJWT, rejectInvitation);
-router.route("/revoke/:invitattionId")
+router.route("/revoke/:invitationId")
   .patch(verifyJWT, cancelInvitation);
 
 export default router;

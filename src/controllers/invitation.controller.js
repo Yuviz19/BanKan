@@ -139,6 +139,7 @@ const acceptInvitation = asyncHandler(async (req, res) => {
   }
 
   const membership = await Membership.findOne({
+    organizationId: invitation.organizationId,
     userId: req.user._id
   });
 
@@ -203,6 +204,16 @@ const cancelInvitation = asyncHandler(async (req, res) => {
 
   if (!invitation) {
     throw new ApiError(400, "Unable to find the invitations");
+  }
+
+  const membership = await Membership.findOne({
+    organizationId: invitation.organizationId,
+    userId: req.user._id,
+    role: { $in: ["OWNER", "ADMIN"] }
+  });
+
+  if (!membership) {
+    throw new ApiError(403, "You are not authorized to cancel this invitation");
   }
 
   invitation.status = "CANCELLED";

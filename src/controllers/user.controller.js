@@ -32,7 +32,9 @@ const registerUser = asyncHandler(async (req, res) => {
 
   const existingUser = await User.findByEmail(email);
   if (existingUser) {
-    await fs.unlink(avatarPath);
+    if (avatarPath) {
+      await fs.unlink(avatarPath).catch(() => {});
+    }
     throw new ApiError(400, "User already exists");
   }
 
@@ -50,6 +52,7 @@ const registerUser = asyncHandler(async (req, res) => {
     const contentType = mimeTypes[extension];
 
     if (!contentType) {
+      await fs.unlink(avatarPath).catch(() => {});
       throw new ApiError(400, "Unsupported image format");
     }
 
@@ -63,6 +66,7 @@ const registerUser = asyncHandler(async (req, res) => {
       );
 
     if (error) {
+      await fs.unlink(avatarPath).catch(() => {});
       throw new ApiError(500, "Failed to uplaod avatar");
     }
 
@@ -168,8 +172,8 @@ const logoutUser = asyncHandler(async (req, res) => {
 
   return res
     .status(200)
-    .cookie("accessToken", options)
-    .cookie("refreshToken", options)
+    .cookie("accessToken", "", options)
+    .cookie("refreshToken", "", options)
     .json(
       new ApiResponse(
         200,
@@ -271,6 +275,7 @@ const updateProfile = asyncHandler(async (req, res) => {
     const contentType = mimeTypes[extension];
 
     if (!contentType) {
+      await fs.unlink(avatarPath).catch(() => {});
       throw new ApiError(400, "Unsupported file type");
     }
 
@@ -284,6 +289,7 @@ const updateProfile = asyncHandler(async (req, res) => {
       )
 
     if (error) {
+      await fs.unlink(avatarPath).catch(() => {});
       throw new ApiError(500, "failed to uplaod avatar");
     }
 
