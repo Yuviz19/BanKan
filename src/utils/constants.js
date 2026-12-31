@@ -33,11 +33,13 @@ export const priorityEnum = {
 export const AvailablePriority = Object.values(priorityEnum);
 
 export const activityEnum = {
-  CARD_CREATED: "card created",
-  CARD_MOVED: "card moved",
-  CARD_ASSIGNED: "card assigned",
-  PRIORITY_CHANGED: "priority changed",
-  COMMENT_ADDED: "comment added"
+  CARD_CREATED: "CARD_CREATED",
+  CARD_UPDATED: "CARD_UPDATED",
+  CARD_MOVED: "CARD_MOVED",
+  CARD_ASSIGNED: "CARD_ASSIGNED",
+  CARD_DELETED: "CARD_DELETED",
+  PRIORITY_CHANGED: "PRIORITY_CHANGED",
+  COMMENT_ADDED: "COMMENT_ADDED"
 }
 
 export const AvailableActivities = Object.values(activityEnum);

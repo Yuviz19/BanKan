@@ -5,6 +5,7 @@ import { Comment } from "../models/comment.model.js";
 import { Card } from "../models/card.model.js";
 import { Project } from "../models/project.model.js";
 import { Membership } from "../models/memebership.model.js";
+import { logActivity } from "../utils/activity_logger.js";
 
 const createComment = asyncHandler(async (req, res) => {
   const { cardId } = req.params;
@@ -38,6 +39,17 @@ const createComment = asyncHandler(async (req, res) => {
   if (!comment) {
     throw new ApiError(400, "Unable to create the comment");
   }
+
+  await logActivity({
+    organizationId: project.organization,
+    projectId: card.projectId,
+    cardId: card._id,
+    actorId: req.user._id,
+    action: "COMMENT_ADDED",
+    metadata: {
+      commentId: comment._id
+    }
+  });
 
   return res
     .status(201)

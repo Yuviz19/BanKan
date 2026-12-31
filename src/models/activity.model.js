@@ -27,8 +27,10 @@ const activitySchema = new Schema(
       type: String,
       enum: [
         'CARD_CREATED',
+        'CARD_UPDATED',
         'CARD_MOVED',
         'CARD_ASSIGNED',
+        'CARD_DELETED',
         'PRIORITY_CHANGED',
         'COMMENT_ADDED',
         'MEMBER_JOINED'

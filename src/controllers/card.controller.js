@@ -6,6 +6,7 @@ import { User } from "../models/user.model.js";
 import { Card } from "../models/card.model.js";
 import { Membership } from "../models/memebership.model.js";
 import { Project } from "../models/project.model.js";
+import { logActivity } from "../utils/activity_logger.js";
 
 const createCard = asyncHandler(async (req, res) => {
   const { projectId, columnId } = req.params;
@@ -85,6 +86,32 @@ const createCard = asyncHandler(async (req, res) => {
 
   if (!card) {
     throw new ApiError(400, "Unable to craete the card");
+  }
+
+  await logActivity({
+    organizationId: project.organization,
+    projectId: card.projectId,
+    cardId: card._id,
+    actorId: req.user._id,
+    action: "CARD_CREATED",
+    metadata: {
+      title: card.title,
+      columnId: card.columnId,
+      priority: card.priority
+    }
+  });
+
+  if (card.assignedTo) {
+    await logActivity({
+      organizationId: project.organization,
+      projectId: card.projectId,
+      cardId: card._id,
+      actorId: req.user._id,
+      action: "CARD_ASSIGNED",
+      metadata: {
+        assignedTo: card.assignedTo
+      }
+    });
   }
 
   return res
@@ -244,6 +271,51 @@ const updateCard = asyncHandler(async (req, res) => {
     throw new ApiError(400, "Unable to update the card");
   }
 
+  await logActivity({
+    organizationId: project.organization,
+    projectId: updateCard.projectId,
+    cardId: updateCard._id,
+    actorId: req.user._id,
+    action: "CARD_UPDATED",
+    metadata: {
+      fields: Object.keys(updatedData)
+    }
+  });
+
+  if (priority !== undefined && card.priority !== updateCard.priority) {
+    await logActivity({
+      organizationId: project.organization,
+      projectId: updateCard.projectId,
+      cardId: updateCard._id,
+      actorId: req.user._id,
+      action: "PRIORITY_CHANGED",
+      metadata: {
+        from: card.priority,
+        to: updateCard.priority
+      }
+    });
+  }
+
+  if (Object.prototype.hasOwnProperty.call(updatedData, "assignedTo")) {
+    const previousAssignee = card.assignedTo ? card.assignedTo.toString() : null;
+    const newAssignee = updateCard.assignedTo ? updateCard.assignedTo.toString() : null;
+
+    if (previousAssignee !== newAssignee) {
+      await logActivity({
+        organizationId: project.organization,
+        projectId: updateCard.projectId,
+        cardId: updateCard._id,
+        actorId: req.user._id,
+        action: "CARD_ASSIGNED",
+        metadata: {
+          from: previousAssignee,
+          to: newAssignee,
+          unassigned: newAssignee === null
+        }
+      });
+    }
+  }
+
   return res
     .status(200)
     .json(new ApiResponse(
@@ -278,6 +350,18 @@ const deleteCard = asyncHandler(async (req, res) => {
   if (!delCard) {
     throw new ApiError(400, "Unable to delete the card");
   }
+
+  await logActivity({
+    organizationId: project.organization,
+    projectId: delCard.projectId,
+    cardId: delCard._id,
+    actorId: req.user._id,
+    action: "CARD_DELETED",
+    metadata: {
+      title: delCard.title,
+      columnId: delCard.columnId
+    }
+  });
 
   return res
     .status(204)
@@ -340,6 +424,18 @@ const moveCard = asyncHandler(async (req, res) => {
   if (!updateCard) {
     throw new ApiError(400, "Unable to update the card");
   }
+
+  await logActivity({
+    organizationId: project.organization,
+    projectId: updateCard.projectId,
+    cardId: updateCard._id,
+    actorId: req.user._id,
+    action: "CARD_MOVED",
+    metadata: {
+      fromColumnId: card.columnId,
+      toColumnId: updateCard.columnId
+    }
+  });
 
   return res
     .status(200)
