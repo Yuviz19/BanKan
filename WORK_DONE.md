@@ -132,41 +132,6 @@ Created Mongoose models for the V1 domain:
 
 ---
 
-## Bug Fixes Completed in Final Review
-
-A full project review was performed and the following issues were fixed:
-
-- Added missing default export to the membership router, which previously prevented the application from starting.
-- Fixed broken permission middleware:
-  - Corrected `orgId`/`organisationId` typos.
-  - Used the correct `userId` field on `Membership`.
-  - Added organization resolution from `projectId` and `cardId` route params.
-- Fixed organization controller:
-  - Mapped API `title` to model `name`.
-  - Corrected `assigned`/`organizationId` field typos.
-  - Fixed incorrect `req.params` destructuring.
-  - Fixed undefined `orgId` references and ownership lookup.
-- Fixed project controller:
-  - Corrected `oragnizationId` to `organization`.
-  - Fixed deletion order and project-not-found handling.
-  - Prevented crash when creating a column on a project with no columns.
-  - Fixed `deleteColumn` filter that previously removed all columns.
-- Fixed card update assignee email handling.
-- Fixed invitation acceptance to check membership in the target organization.
-- Added authorization check for invitation cancellation.
-- Fixed invitation cancellation route parameter typo.
-- Fixed logout cookie clearing values.
-- Fixed user password update route path typo.
-- Fixed temp avatar file cleanup on registration/profile errors.
-- Fixed healthcheck error status code consistency.
-- Fixed permission constants owner typo.
-- Corrected password update validation rules.
-- Fixed project route mounting and paths.
-- Fixed card move route path.
-- Ensured environment variables are loaded before app configuration is evaluated.
-
----
-
 ## Current API Routes
 
 ### Health

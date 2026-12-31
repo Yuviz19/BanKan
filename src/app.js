@@ -64,6 +64,7 @@ import membershipRouter from "./routes/membership.route.js"
 import invitationRouter from "./routes/invitation.route.js"
 import projectRouter from "./routes/project.route.js";
 import cardRouter from "./routes/card.route.js";
+import commentRouter from "./routes/comment.route.js";
 
 app.use("/api/v1/healthCheck", heathCheckRoute);
 app.use("/api/v1/auth", userRouter);
@@ -72,6 +73,7 @@ app.use("/api/v1/membership", membershipRouter);
 app.use("/api/v1/invitations", invitationRouter);
 app.use("/api/v1/", projectRouter);
 app.use("/api/v1/", cardRouter);
+app.use("/api/v1/", commentRouter);
 
 // error handling middleware
 app.use(errorHandler);
