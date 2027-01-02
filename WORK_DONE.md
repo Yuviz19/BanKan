@@ -47,7 +47,7 @@ Created Mongoose models for the V1 domain:
 - `Project` — organization, name, description, creator, embedded columns.
 - `Card` — title, description, column, project, position, priority, due date, creator, assignee.
 - `Comment` — card, author, content.
-- `Activity` — organization/project/card references, actor, action, metadata.
+- `Activity` — organization/project/card references, actor, action, metadata; supports `CARD_CREATED`, `CARD_UPDATED`, `CARD_MOVED`, `CARD_ASSIGNED`, `CARD_DELETED`, `PRIORITY_CHANGED`, `COMMENT_ADDED`, and `MEMBER_JOINED`.
 
 ### 3. Authentication and User Management
 
@@ -120,13 +120,37 @@ Created Mongoose models for the V1 domain:
 - Move card between columns with position recalculation.
 - Card Zod validators for create/update/move.
 
-### 9. Supporting Utilities and Middleware
+### 9. Card Comments
+
+- Create comment on a card with organization membership validation.
+- List card comments sorted chronologically with author details.
+- Edit comment by the author only.
+- Delete comment by the author or organization `OWNER`/`ADMIN` moderation.
+- Comment Zod validators for create/update.
+- Routes protected with JWT authentication.
+
+### 10. Activity / Audit Log
+
+- Reusable activity logging helper.
+- Automatic event logging for:
+  - `CARD_CREATED` on card creation.
+  - `CARD_UPDATED` on card updates.
+  - `CARD_MOVED` on card movement between columns.
+  - `CARD_ASSIGNED` on card assignment, unassignment, and assignment at creation.
+  - `CARD_DELETED` on card deletion.
+  - `PRIORITY_CHANGED` when card priority changes.
+  - `COMMENT_ADDED` on comment creation.
+- List activities by project, organization, or card with membership authorization.
+- Activity model enum and constants updated for all tracked actions.
+
+### 11. Supporting Utilities and Middleware
 
 - Zod validation middleware.
 - JWT authentication middleware.
 - Role-based permission middleware.
 - Multer avatar upload middleware.
 - API error/response contracts.
+- Activity logger utility.
 - Activity, priority, role, invitation-status, and task-status constants.
 - Test route for error-handling verification.
 
@@ -192,6 +216,25 @@ Created Mongoose models for the V1 domain:
 - `DELETE /api/v1/projects/cards/:cardId`
 - `PATCH /api/v1/projects/cards/:cardId/move`
 
+### Comments
+
+- `GET /api/v1/projects/cards/:cardId/comments`
+- `POST /api/v1/projects/cards/:cardId/comments`
+- `GET /api/v1/cards/:cardId/comments`
+- `POST /api/v1/cards/:cardId/comments`
+- `PATCH /api/v1/projects/comments/:commentId`
+- `DELETE /api/v1/projects/comments/:commentId`
+- `PATCH /api/v1/comments/:commentId`
+- `DELETE /api/v1/comments/:commentId`
+
+### Activities
+
+- `GET /api/v1/activities?projectId=:projectId`
+- `GET /api/v1/activities?organizationId=:organizationId`
+- `GET /api/v1/activities?projectId=:projectId&cardId=:cardId`
+- `GET /api/v1/projects/:projectId/activities`
+- `GET /api/v1/organizations/:organizationId/activities`
+
 ---
 
 ## Verification
@@ -203,8 +246,6 @@ Created Mongoose models for the V1 domain:
 
 ## Remaining / Future Work (from PRD)
 
-- Card comments API (models exist, controllers/routes not implemented).
-- Activity/audit log API (model exists, controllers/routes not implemented).
 - Search endpoint.
 - Rate limiting on sensitive auth endpoints.
 - Cursor-based pagination for cards, comments, and activities.
